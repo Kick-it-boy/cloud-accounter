@@ -1,0 +1,264 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "InvoiceOps • IO-02 draft",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/invoices": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Fixture response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "invoiceNumber": {
+                        "type": "string"
+                      },
+                      "vendorName": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "UPLOADING",
+                          "PROCESSING",
+                          "PROCESSING_FAILED",
+                          "REVIEW_REQUIRED",
+                          "RETURNED",
+                          "PENDING_APPROVAL",
+                          "APPROVED",
+                          "VOIDED"
+                        ]
+                      },
+                      "currency": {
+                        "type": "string",
+                        "enum": [
+                          "CAD"
+                        ]
+                      },
+                      "subtotal": {
+                        "type": "string",
+                        "pattern": "^[0-9]+\\.[0-9]{2}$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "invoiceNumber",
+                      "vendorName",
+                      "status",
+                      "currency",
+                      "subtotal"
+                    ]
+                  }
+                },
+                "example": [
+                  {
+                    "id": "00000000-0000-4000-8000-000000000001",
+                    "invoiceNumber": "INV-1001",
+                    "vendorName": "Demo Field Services",
+                    "status": "REVIEW_REQUIRED",
+                    "currency": "CAD",
+                    "subtotal": "960.00"
+                  },
+                  {
+                    "id": "00000000-0000-4000-8000-000000000002",
+                    "invoiceNumber": "INV-1002",
+                    "vendorName": "Demo Field Services",
+                    "status": "REVIEW_REQUIRED",
+                    "currency": "CAD",
+                    "subtotal": "1200.00"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invoices/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fixture response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invoiceNumber": {
+                      "type": "string"
+                    },
+                    "vendorName": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "UPLOADING",
+                        "PROCESSING",
+                        "PROCESSING_FAILED",
+                        "REVIEW_REQUIRED",
+                        "RETURNED",
+                        "PENDING_APPROVAL",
+                        "APPROVED",
+                        "VOIDED"
+                      ]
+                    },
+                    "currency": {
+                      "type": "string",
+                      "enum": [
+                        "CAD"
+                      ]
+                    },
+                    "subtotal": {
+                      "type": "string",
+                      "pattern": "^[0-9]+\\.[0-9]{2}$"
+                    },
+                    "poNumber": {
+                      "type": "string"
+                    },
+                    "receiptNumber": {
+                      "type": "string"
+                    },
+                    "authorizedHours": {
+                      "type": "string"
+                    },
+                    "receivedHours": {
+                      "type": "string"
+                    },
+                    "billedHours": {
+                      "type": "string"
+                    },
+                    "unitPrice": {
+                      "type": "string",
+                      "pattern": "^[0-9]+\\.[0-9]{2}$"
+                    },
+                    "matchingResult": {
+                      "type": "object",
+                      "properties": {
+                        "passed": {
+                          "type": "boolean"
+                        },
+                        "differenceAmount": {
+                          "type": "string",
+                          "pattern": "^[0-9]+\\.[0-9]{2}$"
+                        },
+                        "issues": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "code": {
+                                "type": "string",
+                                "enum": [
+                                  "RECEIPT_QTY_EXCEEDED",
+                                  "UNIT_PRICE_MISMATCH",
+                                  "TOTAL_MISMATCH",
+                                  "DUPLICATE_APPROVED",
+                                  "FIELD_UNCONFIRMED"
+                                ]
+                              },
+                              "expectedQuantity": {
+                                "type": "string"
+                              },
+                              "actualQuantity": {
+                                "type": "string"
+                              },
+                              "differenceQuantity": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "expectedQuantity",
+                              "actualQuantity",
+                              "differenceQuantity"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "passed",
+                        "differenceAmount",
+                        "issues"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "invoiceNumber",
+                    "vendorName",
+                    "status",
+                    "currency",
+                    "subtotal",
+                    "poNumber",
+                    "receiptNumber",
+                    "authorizedHours",
+                    "receivedHours",
+                    "billedHours",
+                    "unitPrice",
+                    "matchingResult"
+                  ]
+                },
+                "example": {
+                  "id": "00000000-0000-4000-8000-000000000002",
+                  "invoiceNumber": "INV-1002",
+                  "vendorName": "Demo Field Services",
+                  "status": "REVIEW_REQUIRED",
+                  "currency": "CAD",
+                  "subtotal": "1200.00",
+                  "poNumber": "PO-102",
+                  "receiptNumber": "RC-102",
+                  "authorizedHours": "12",
+                  "receivedHours": "8",
+                  "billedHours": "10",
+                  "unitPrice": "120.00",
+                  "matchingResult": {
+                    "passed": false,
+                    "differenceAmount": "240.00",
+                    "issues": [
+                      {
+                        "code": "RECEIPT_QTY_EXCEEDED",
+                        "expectedQuantity": "8",
+                        "actualQuantity": "10",
+                        "differenceQuantity": "2"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invoice not found"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InvoiceOps.Api/InvoiceOps.Api.csproj" />
+    <Project Path="src/InvoiceOps.Core/InvoiceOps.Core.csproj" />
+    <Project Path="src/InvoiceOps.Worker/InvoiceOps.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InvoiceOps.Core.Tests/InvoiceOps.Core.Tests.csproj" />
+  </Folder>
+</Solution>

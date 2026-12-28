@@ -1,0 +1,18 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "invoiceNumber": "INV-1001",
+    "vendorName": "Demo Field Services",
+    "status": "REVIEW_REQUIRED",
+    "currency": "CAD",
+    "subtotal": "960.00"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "invoiceNumber": "INV-1002",
+    "vendorName": "Demo Field Services",
+    "status": "REVIEW_REQUIRED",
+    "currency": "CAD",
+    "subtotal": "1200.00"
+  }
+]
